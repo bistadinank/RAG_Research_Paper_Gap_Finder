@@ -28,12 +28,18 @@ llm = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 print(f"Loaded collection with {collection.count()} chunks.\n")
 
 # --------------------------------------------------------------------------
-# Define your research topic
-# Change this to focus the gap analysis on a specific area
+# Ask the user for a research topic interactively
 # --------------------------------------------------------------------------
-TOPIC = "interactive machine learning annotation with user clicks"
+print("What research topic do you want to find gaps in?")
+print("Example: 'interactive machine learning annotation with user clicks'")
+print("Example: 'human-centred AI design with non-expert users'")
+TOPIC = input("\nEnter topic: ").strip()
 
-print(f"Finding gaps related to: '{TOPIC}'\n")
+if not TOPIC:
+    print("No topic entered — exiting.")
+    exit()
+
+print(f"\nFinding gaps related to: '{TOPIC}'\n")
 
 # --------------------------------------------------------------------------
 # Step 1: Retrieve from high-signal sections (limitations, future work, etc.)
